@@ -1,0 +1,21 @@
+# Copy to .claude/review-workflow.yml in your primary repository.
+version: 1
+
+# Personal knowledge base, inside the primary repository. Keep it out of git.
+knowledge_base: docs/ai/personal-review-knowledge-base.md
+
+# Branch your pull requests are reviewed against.
+base_branch: main
+
+# Every repository developed together. The first entry is the primary repository.
+repositories:
+  - github: your-org/your-app
+    path: .                      # local folder, relative to the primary repository
+  # - github: your-org/your-app-pro
+  #   path: ../your-app-pro
+
+# Optional: ticket key used in branch names, to find related PRs across repositories.
+linked_pr_pattern: "[A-Z]+-[0-9]+"
+
+# How many merged PRs per repository the first build reads.
+max_prs_per_repo: 50
